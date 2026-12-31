@@ -970,10 +970,10 @@
                     <div class="project-body">
                         <h3 class="project-title">Secure Auth Monitor</h3>
                         <ul class="project-features">
-                            <li>Sliding-window rate limiting with burst protection algorithms</li>
-                            <li>Dynamic IP blocking with automatic ban escalation</li>
-                            <li>Account lockout mechanisms with auto-recovery procedures</li>
-                            <li>Real-time threat detection &amp; automated response</li>
+                            <li>Per-IP rate limiting (10 failures in 15 min &rarr; 5-minute block) plus admin-set permanent bans</li>
+                            <li>Per-account lockout that resists credential stuffing &mdash; temporary, and clearable by an admin</li>
+                            <li>Enumeration-resistant login; bcrypt hashing; JWT revoked on logout, disable or role change</li>
+                            <li>Audit log of every login, block and admin action; admin dashboard; 84 tests, run on SQLite + Postgres in CI</li>
                         </ul>
                         <a href="https://github.com/25-THEBEaST-25/secure-auth-monitor" class="project-link" target="_blank" rel="noopener noreferrer">
                             View Source Code
@@ -991,10 +991,10 @@
                     <div class="project-body">
                         <h3 class="project-title">Login Guard</h3>
                         <ul class="project-features">
-                            <li>Simulates brute-force attack vectors &amp; vulnerability testing</li>
-                            <li>Forensic logging with timestamp, IP, &amp; user-agent capture</li>
-                            <li>Configurable threat thresholds &amp; response policies</li>
-                            <li>Attack pattern recognition &amp; security incident reporting</li>
+                            <li>Simulates brute-force login attempts against a mock system &mdash; no real service or credentials</li>
+                            <li>Logs each attempt with timestamp, username, IP and status (SUCCESS / FAIL / BLOCKED)</li>
+                            <li>Configurable failure threshold with automatic per-IP blocking</li>
+                            <li>Deterministic, seedable runs for reproducible testing</li>
                         </ul>
                         <a href="https://github.com/25-THEBEaST-25/login-guard" class="project-link" target="_blank" rel="noopener noreferrer">
                             View Source Code
